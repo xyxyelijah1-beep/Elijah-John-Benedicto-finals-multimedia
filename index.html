@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>My Portfolio</title>
+    <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <div id="nav"></div>
+
+    <!-- Main Content -->
+    <div id="body-content"></div>
+
+    <!-- Footer -->
+    <div id="footer"></div>
+
+    <script>
+        async function loadHTML(id, file) {
+            const response = await fetch(file);
+            const text = await response.text();
+            document.getElementById(id).innerHTML = text;
+        }
+
+        loadHTML("nav", "nav.html");
+        loadHTML("body-content", "body.html");
+        loadHTML("footer", "footer.html");
+    </script>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
